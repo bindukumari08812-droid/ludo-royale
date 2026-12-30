@@ -1,0 +1,17 @@
+{
+  "name": "Ludo Royale",
+  "short_name": "Ludo",
+  "description": "A colorful Ludo game for phone and computer.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070b19",
+  "theme_color": "#070b19",
+  "icons": [
+    {
+      "src": "ludo-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

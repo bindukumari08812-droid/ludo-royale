@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ludo Royale</title>
+  <meta name="theme-color" content="#070b19">
+  <meta name="description" content="Play a colorful game of Ludo with friends on your phone or computer.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="ludo-logo.png" type="image/png">
+  <link rel="stylesheet" href="splash.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="games.css">
+</head>
+<body>
+  <section id="splashScreen" class="screen-overlay splash-screen" aria-label="Loading Ludo Royale">
+    <div class="splash-glow" aria-hidden="true"></div>
+    <div class="splash-logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none"><rect x="8" y="8" width="48" height="48" rx="12" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><circle cx="21" cy="21" r="4"/><circle cx="43" cy="21" r="4"/><circle cx="21" cy="43" r="4"/><circle cx="43" cy="43" r="4"/><circle cx="32" cy="32" r="4"/></g></svg>
+    </button>
+    <h1>LUDO ROYALE</h1>
+    <p class="splash-kicker">NEON EDITION</p>
+    <div class="splash-loading"><i id="splashLoadingBar"></i></div>
+    <span class="splash-skip">Tap to skip</span>
+  </section>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="cardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b1d8f"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+  </defs></svg>
+  <main class="game-shell">
+    <section class="board-panel game-screen" aria-label="Ludo board">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-logo" src="ludo-logo.png" alt="">
+          <div>
+            <p>Classic board game</p>
+            <h1>Ludo Royale</h1>
+          </div>
+        </div>
+        <button class="icon-button" id="homeButton" title="Game menu" aria-label="Open game menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5M6.5 9v10h11V9M10 19v-6h4v6"/></svg>
+        </button>
+        <div class="game-tools">
+          <button class="icon-button" id="soundButton" title="Toggle sound" aria-label="Toggle sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a5 5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/></svg>
+          </button>
+          <button class="icon-button" id="pauseButton" title="Pause game" aria-label="Pause game">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="Ludo playing board"></div>
+      </div>
+    </section>
+
+    <aside class="control-panel game-screen">
+      <div class="turn-card">
+        <div class="turn-label">Current turn</div>
+        <div class="turn-player">
+          <div class="player-dot" id="turnDot"></div>
+          <div>
+            <strong id="turnName">Red</strong>
+            <span id="turnHint">Roll the dice</span>
+        </div>
+        </div>
+      </header>
+
+      <div class="dice-zone">
+        <div id="dice" class="dice" role="img" aria-label="Dice showing 1">
+          <div class="dice-face" id="diceFace"></div>
+        </div>
+        <button id="rollButton" class="roll-button">
+          <span>Roll dice</span>
+          <kbd>SPACE</kbd>
+        </button>
+      </div>
+
+      <div class="score-card">
+        <div class="score-heading">
+          <span>Players</span>
+          <span>Finished</span>
+        </div>
+        <div id="players"></div>
+      </div>
+      <div class="match-strip">
+        <span class="live-dot"></span>
+        <span class="rules-note">Six to leave base · exact finish · safe stars · pawns may share</span>
+        <span id="moveHistory" class="move-history">MATCH READY</span>
+      </div>
+    </aside>
+
+    <section id="startScreen" class="screen-overlay" aria-label="Main menu">
+      <div class="home-card">
+        <header class="home-topbar">
+          <div class="home-brand">
+            <img class="brand-logo" src="ludo-logo.png" alt="Ludo Royale dice logo">
+            <div><span class="brand-kicker">NEON EDITION</span><strong>LUDO <em>ROYALE</em></strong></div>
+          </div>
+          <button id="profileChip" class="profile-chip" type="button">
+            <span class="profile-avatar">♟</span>
+            <span><small>PLAYER PROFILE</small><strong>Player One</strong></span>
+            <span class="coin-balance"><b>◆</b> <span id="coinBalance">2,450</span></span>
+          </button>
+        </header>
+        <div class="home-content">
+          <div class="home-hero">
+            <div class="hero-dice hero-dice-one">⚄</div>
+            <div class="hero-dice hero-dice-two">⚂</div>
+            <span class="eyebrow"><i></i> YOUR NEXT VICTORY STARTS HERE</span>
+            <h2>Roll into<br><span>royalty.</span></h2>
+            <p>Classic Ludo. Electric nights. Bring your crew and claim the crown.</p>
+            <button id="menuNewGame" class="primary-button play-now"><span data-i18n="menu.playNow">PLAY NOW</span><b>→</b></button>
+            <button id="menuResume" class="resume-link">Resume saved match <span>→</span></button>
+          </div>
+          <nav class="home-actions" aria-label="Game modes and navigation">
+            <button id="menuFriends" class="home-action"><span class="action-icon pink">♟♟</span><span><strong data-i18n="menu.playFriends">Play with Friends</strong><small>Pass &amp; play on one device</small></span><b>↗</b></button>
+            <button id="menuComputer" class="home-action"><span class="action-icon orange">◈</span><span><strong data-i18n="menu.computer">Computer Mode</strong><small>Challenge the AI table</small></span><b>↗</b></button>
+            <button id="menuMoreGames" class="home-action"><span class="action-icon cyan">✦</span><span><strong data-i18n="menu.more">More Games</strong><small>Snakes &amp; Ladders, Carrom and more</small></span><b>↗</b></button>
+            <button id="menuSettings" class="home-action"><span class="action-icon slate">⚙</span><span><strong data-i18n="menu.settings">Settings</strong><small>Fine-tune your game</small></span><b>↗</b></button>
+          </nav>
+        </div>
+        <footer class="home-footer"><span><i class="live-dot"></i> ALL SYSTEMS READY</span><span>BUILT FOR THE BOLD <b>✦</b></span></footer>
+      </div>
+    </section>
+
+    <section id="newGameScreen" class="screen-overlay" aria-label="New game setup" hidden>
+      <div class="menu-card setup-card">
+        <button class="back-button" data-back="startScreen" aria-label="Back to main menu">←</button>
+        <p class="eyebrow">MATCH CONFIGURATION</p>
+        <h2>Choose your game</h2>
+        <label class="field-label" for="aiCount">AI opponents</label>
+        <select id="aiCount" class="field-control">
+          <option value="3">3 AI · you vs the table</option>
+          <option value="2">2 AI · 2 humans + 2 AI</option>
+          <option value="1">1 AI · 3 humans + 1 AI</option>
+          <option value="0">0 AI · local pass-and-play</option>
+        </select>
+        <label class="field-label" for="newGameDifficulty">AI level</label>
+        <select id="newGameDifficulty" class="field-control">
+          <option value="smart">Smart</option>
+          <option value="casual">Casual</option>
+        </select>
+        <p class="setup-note">Red is your seat. AI seats follow in order: green, yellow, blue.</p>
+        <button id="startMatch" class="primary-button">Start match <span>→</span></button>
+        <button class="text-button" data-back="startScreen">Back to menu</button>
+      </div>
+    </section>
+
+    <section id="settingsScreen" class="screen-overlay" aria-label="Settings and rules" hidden>
+      <div class="menu-card setup-card settings-card">
+        <button class="back-button" data-back="startScreen" aria-label="Back to main menu">←</button>
+        <p class="eyebrow">CONTROL ROOM</p><h2 data-i18n="settings.title">Game settings</h2>
+        <div class="settings-grid">
+          <label class="setting-row"><span><strong>Sound effects</strong><small>Dice and move sounds</small></span><input id="soundSetting" type="checkbox" class="switch-input" checked><i></i></label>
+          <label class="setting-row"><span><strong>Background music</strong><small>Ambient game music</small></span><input id="musicSetting" type="checkbox" class="switch-input"><i></i></label>
+          <label class="field-label" for="soundVolume">Sound volume</label><input id="soundVolume" class="range-control" type="range" min="0" max="100" value="80">
+          <label class="field-label" for="musicVolume">Music volume</label><input id="musicVolume" class="range-control" type="range" min="0" max="100" value="40">
+          <label id="vibrationRow" class="setting-row"><span><strong>Vibration</strong><small>Key game events</small></span><input id="vibrationSetting" type="checkbox" class="switch-input" checked><i></i></label>
+          <label class="field-label" for="graphicsQuality">Graphics quality</label>
+          <select id="graphicsQuality" class="field-control"><option value="high">High · Neon glow</option><option value="balanced">Balanced</option><option value="low">Battery saver</option></select>
+          <label class="field-label" for="animationSpeed">Move animation</label>
+          <select id="animationSpeed" class="field-control"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option></select>
+          <label class="field-label" for="themeSelection">Theme</label>
+          <select id="themeSelection" class="field-control"><option value="dark">Dark</option><option value="light">Light</option><option value="auto">Auto</option></select>
+          <label class="field-label" for="languageSelection">Language</label>
+          <select id="languageSelection" class="field-control"><option value="en">English</option><option value="hi">Hindi</option></select>
+          <label class="field-label" for="settingsDifficulty">AI level</label>
+          <select id="settingsDifficulty" class="field-control"><option value="smart">Smart</option><option value="casual">Casual</option></select>
+        </div>
+        <details class="rules-list">
+          <summary>Classic Ludo rules</summary>
+          <span>Roll a 6 to leave base; each pawn follows its own clockwise track.</span>
+          <span>Exact roll to finish. Star squares are safe; a single enemy pawn can be captured and sent home.</span>
+          <span>Pawns may share cells. A third consecutive 6 forfeits that turn.</span>
+          <span>A 6 earns another roll. Captures and finishes do not grant an extra roll.</span>
+        </details>
+        <button id="resetProgress" class="secondary-button">Reset progress</button>
+        <button id="saveSettings" class="primary-button">Done</button>
+        <button class="text-button" data-back="startScreen">Back to menu</button>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="screen-overlay" aria-label="Game paused" hidden>
+      <div class="menu-card compact-card">
+        <img class="brand-logo winner-logo" src="ludo-logo.png" alt="">
+        <p class="eyebrow">PAUSED</p><h2>Take a breather.</h2>
+        <p class="screen-description">Your match is saved. Pick up where you left off.</p>
+        <button id="resumePaused" class="primary-button">Resume match</button>
+        <button id="pauseHome" class="text-button">Return to home</button>
+      </div>
+    </section>
+
+    <section id="profileScreen" class="screen-overlay" aria-label="Player profile" hidden>
+      <div class="menu-card profile-card">
+        <button class="back-button" data-back="startScreen" aria-label="Back to main menu">←</button>
+        <p class="eyebrow">PLAYER PROFILE</p><h2 data-i18n="profile.title">My profile</h2>
+        <div class="profile-tabs" role="tablist"><button class="profile-tab active" data-profile-tab="profile">Profile</button><button class="profile-tab" data-profile-tab="achievements">Achievements</button><button class="profile-tab" data-profile-tab="daily">Daily reward</button></div>
+        <div id="profileTabProfile" class="profile-tab-panel">
+          <label class="field-label" for="profileName">Name</label><input id="profileName" class="field-control" maxlength="12" value="Player One">
+          <div id="profileAvatars" class="avatar-picker" aria-label="Choose avatar"></div>
+          <div class="profile-level"><strong id="profileLevel">Level 1</strong><div class="xp-track"><i id="profileXpBar"></i></div><span id="profileXpText">0 / 100 XP</span></div>
+          <div class="profile-record"><span><small>Wins</small><strong id="profileWins">0</strong></span><span><small>Losses</small><strong id="profileLosses">0</strong></span><span><small>Draws</small><strong id="profileDraws">0</strong></span></div>
+        </div>
+        <div id="profileTabAchievements" class="profile-tab-panel" hidden><div id="achievementsList"></div></div>
+        <div id="profileTabDaily" class="profile-tab-panel" hidden><div id="dailyStreak" class="daily-streak"></div><button id="dailyClaim" class="primary-button">Claim reward</button></div>
+      </div>
+    </section>
+
+    <div id="confirmDialog" class="confirm-dialog" role="dialog" aria-modal="true" hidden>
+      <div class="confirm-dialog-card"><p class="eyebrow">CONFIRM ACTION</p><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="confirm-actions"><button id="confirmCancel" class="secondary-button">Cancel</button><button id="confirmOk" class="primary-button">Confirm</button></div></div>
+    </div>
+
+    <section id="gameOverScreen" class="screen-overlay" aria-label="Game over" hidden>
+      <div class="menu-card winner-card">
+        <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <p class="eyebrow">ROYAL VICTORY</p>
+        <h2 id="winnerTitle">Red wins!</h2>
+        <p id="winnerSummary">All four pawns made it home.</p>
+        <div class="winner-stats"><span><small>PAWNS HOME</small><strong id="winnerPawns">4 / 4</strong></span><span><small>REWARD</small><strong class="reward">+250 ◆</strong></span></div>
+        <button id="playAgain" class="primary-button">Play again <span>→</span></button>
+        <button id="returnToMenu" class="secondary-button">Return to Home</button>
+      </div>
+    </section>
+
+    <section id="gamesHubScreen" class="screen-overlay" aria-label="More games" hidden>
+      <div class="games-hub">
+        <header class="games-heading">
+          <div class="hub-heading-title"><p class="hub-eyebrow">NEON ARCADE</p><h2>More <span>games</span></h2></div>
+          <div class="hub-header-actions">
+            <span id="hubCoinBalance" class="hub-coins">◆ 2,450</span>
+            <button id="gamesHubHome" class="hub-home-button">← Home</button>
+          </div>
+        </header>
+        <div class="hub-glow" aria-hidden="true"></div>
+        <main class="hub-main">
+          <article id="hubText" class="hub-text">
+            <p id="hubCategory" class="hub-category"></p>
+            <h3 id="hubTitle"></h3>
+            <p id="hubDescription" class="hub-description"></p>
+            <div id="hubMeta" class="hub-meta"></div>
+            <button id="hubPlay" class="hub-play" type="button">PLAY NOW <b>→</b></button>
+          </article>
+          <article id="hubHero" class="hub-hero">
+            <div class="hub-hero-pattern" aria-hidden="true"></div>
+            <div id="hubHeroIcon" class="hub-hero-icon" aria-hidden="true"></div>
+            <div class="hub-hero-name"><span id="hubHeroName"></span></div>
+          </article>
+        </main>
+        <nav class="hub-bottom" aria-label="Featured game navigation">
+          <button id="hubPrev" class="hub-arrow" type="button" aria-label="Previous game">←</button>
+          <div id="hubTabs" class="hub-tabs"></div>
+          <button id="hubNext" class="hub-arrow" type="button" aria-label="Next game">→</button>
+        </nav>
+      </div>
+    </section>
+
+    <section id="slScreen" class="screen-overlay" aria-label="Snakes and Ladders" hidden>
+      <div class="extra-game sl-game">
+        <header class="extra-game-header">
+          <div><p class="eyebrow">NEON CLASSIC</p><h2>Snakes &amp; Ladders</h2></div>
+          <div class="extra-game-nav"><button class="games-small-button" data-games-back>← More Games</button><button class="games-small-button" data-games-home>⌂ Home</button></div>
+        </header>
+        <div id="slSetup" class="game-setup">
+          <p>Race to square 100. Exact rolls finish.</p>
+          <label>Players<select id="slPlayerCount" class="field-control"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select></label>
+          <label>Computer players<select id="slAiCount" class="field-control"><option value="0">0 · Pass &amp; play</option><option value="1">1 computer</option><option value="2">2 computers</option><option value="3">3 computers</option></select></label>
+          <label>Computer level<select id="slDifficulty" class="field-control"><option value="casual">Casual</option><option value="smart">Smart</option></select></label>
+          <button id="slStart" class="games-primary">Start game →</button>
+        </div>
+        <div id="slPlayPanel" class="sl-layout" hidden>
+          <div class="sl-board-wrap"><div id="slBoard" class="sl-board" aria-label="Snakes and Ladders board"></div><svg id="slPaths" class="sl-paths" viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+          <aside class="game-side-panel"><span class="game-label">CURRENT TURN</span><strong id="slTurn">Player 1</strong><span id="slPosition"></span><div id="slDice" class="dice sl-dice" role="img" aria-label="Dice showing 1"><div id="slDiceFace" class="dice-face"></div></div><button id="slRoll" class="games-primary">Roll dice</button></aside>
+        </div>
+        <div id="slWinnerPanel" class="game-winner" hidden>
+          <div id="slWinnerIcon">🏆</div><p class="eyebrow">BOARD VICTORY</p><h2 id="slWinner">Player wins!</h2><p>+250 coins awarded</p>
+          <button id="slPlayAgain" class="games-primary">Play again</button><button id="slBackToSetup" class="games-secondary">More games</button><button class="games-secondary" data-games-home>Home</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tttScreen" class="screen-overlay" aria-label="Tic-Tac-Toe" hidden>
+      <div class="extra-game ttt-game">
+        <header class="extra-game-header"><div><p class="eyebrow">QUICK MATCH</p><h2>Tic-Tac-Toe</h2></div><div class="extra-game-nav"><button class="games-small-button" data-games-back>← More Games</button><button class="games-small-button" data-games-home>⌂ Home</button></div></header>
+        <div id="tttSetup" class="game-setup">
+          <p>Challenge a friend or play against the computer.</p>
+          <label>Mode<select id="tttMode" class="field-control"><option value="cpu">Play vs computer</option><option value="local">Two players</option></select></label>
+          <label>Computer level<select id="tttDifficulty" class="field-control"><option value="casual">Casual</option><option value="smart">Smart</option></select></label>
+          <button id="tttStart" class="games-primary">Start game →</button>
+        </div>
+        <div id="tttPlay" class="ttt-play" hidden><div id="tttStatus" class="game-status"></div><div id="tttBoard" class="ttt-board" aria-label="Tic-Tac-Toe board"></div></div>
+        <div id="tttWinnerPanel" class="game-winner" hidden><div>🏆</div><p class="eyebrow">MATCH COMPLETE</p><h2 id="tttWinnerTitle"></h2><p id="tttWinnerSummary"></p><p>Winner reward: +250 coins</p><button id="tttAgain" class="games-primary">Play again</button><button id="tttSetupAgain" class="games-secondary">Change mode</button><button class="games-secondary" data-games-home>Home</button></div>
+      </div>
+    </section>
+
+    <section id="memScreen" class="screen-overlay" aria-label="Memory Match" hidden>
+      <div class="extra-game mem-game">
+        <header class="extra-game-header"><div><p class="eyebrow">TRAIN YOUR MEMORY</p><h2>Memory Match</h2></div><div class="extra-game-nav"><button class="games-small-button" data-games-back>← More Games</button><button class="games-small-button" data-games-home>⌂ Home</button></div></header>
+        <div id="memSetup" class="game-setup">
+          <p>Take turns finding pairs. A match earns another turn.</p>
+          <label>Number of pairs<select id="memPairCount" class="field-control"><option value="6">6 · Quick</option><option value="8" selected>8 · Classic</option><option value="12">12 · Expert</option></select></label>
+          <button id="memStart" class="games-primary">Start game →</button>
+        </div>
+        <div id="memPlay" class="mem-play" hidden><div class="mem-stats"><strong id="memTurn"></strong><span id="memScore"></span><span id="memMoves"></span><span id="memTimer">0s</span></div><div id="memBoard" class="mem-board" aria-label="Memory Match cards"></div></div>
+        <div id="memWinnerPanel" class="game-winner" hidden><div>🏆</div><p class="eyebrow">MEMORY MASTER</p><h2 id="memWinnerTitle"></h2><p id="memWinnerSummary"></p><p>Winner reward: +250 coins</p><button id="memAgain" class="games-primary">Play again</button><button id="memSetupAgain" class="games-secondary">Change setup</button><button class="games-secondary" data-games-home>Home</button></div>
+      </div>
+    </section>
+
+    <section id="carromScreen" class="screen-overlay" aria-label="Carrom" hidden>
+      <div class="extra-game carrom-game">
+        <header class="extra-game-header"><div><p class="eyebrow">LOCAL TABLE</p><h2>Carrom</h2></div><div class="extra-game-nav"><button class="games-small-button" data-games-back>← More Games</button><button class="games-small-button" data-games-home>⌂ Home</button></div></header>
+        <div class="carrom-play"><div class="carrom-info"><strong id="carromTurn">Player 1 · Ivory to shoot</strong><span id="carromScore">Ivory 0 · Black 0</span><small>Drag back from the striker, then release to shoot.</small></div><canvas id="carromBoard" aria-label="Carrom board; drag from striker to shoot"></canvas></div>
+        <div id="carromWinnerPanel" class="game-winner" hidden><div>🏆</div><p class="eyebrow">TABLE CHAMPION</p><h2 id="carromWinner"></h2><p>+250 coins awarded</p><button id="carromAgain" class="games-primary">Play again</button><button class="games-secondary" data-games-home>Home</button></div>
+      </div>
+    </section>
+
+    <section id="c4Screen" class="screen-overlay" aria-label="Connect Four" hidden>
+      <div class="c4-game extra-game"><header class="extra-game-header"><div><p class="eyebrow">LINE THEM UP</p><h2>Connect Four</h2></div><div class="extra-game-nav"><button class="games-small-button" data-games-back>← More Games</button><button class="games-small-button" data-games-home>⌂ Home</button></div></header>
+        <div id="c4Setup" class="game-setup"><label>Mode<select id="c4Mode" class="field-control"><option value="computer">vs Computer</option><option value="2p">2 Players</option></select></label><label>Computer level<select id="c4Level" class="field-control"><option value="easy">Easy</option><option value="smart">Smart</option></select></label><button id="c4Start" class="games-primary">Start game →</button></div>
+        <div id="c4Play" class="c4-play" hidden><div id="c4Status" class="game-status"></div><div id="c4Board" class="c4-board"></div><div class="c4-footer"><button id="c4Rematch" class="games-primary">Rematch</button><button class="games-secondary" data-games-home>Menu</button></div></div>
+        <div id="c4Winner" class="game-winner" hidden><div>🏆</div><p class="eyebrow">MATCH COMPLETE</p><h2 id="c4WinnerTitle"></h2><button id="c4WinnerRematch" class="games-primary">Rematch</button><button class="games-secondary" data-games-back>Menu</button></div>
+      </div>
+    </section>
+
+    <section id="g2048Screen" class="screen-overlay" aria-label="2048" hidden>
+      <div class="g2048-game extra-game"><header class="extra-game-header"><div><p class="eyebrow">NUMBER PUZZLE</p><h2>2048</h2></div><div class="extra-game-nav"><button class="games-small-button" data-games-back>← More Games</button><button class="games-small-button" data-games-home>⌂ Home</button></div></header>
+        <div class="g2048-play"><div class="g2048-stats"><strong>Score <span id="g2048Score">0</span></strong><strong>Best <span id="g2048Best">0</span></strong><button id="g2048Undo" class="games-secondary">Undo</button><button id="g2048New" class="games-primary">New game</button></div><div id="g2048Board" class="g2048-board" tabindex="0"></div></div>
+        <div id="g2048Winner" class="game-winner" hidden><div>🏆</div><h2 id="g2048WinnerTitle">You made 2048!</h2><p id="g2048WinnerScore"></p><button id="g2048Continue" class="games-primary">Continue</button><button id="g2048WinnerNew" class="games-secondary">New game</button></div>
+      </div>
+    </section>
+
+    <section id="snakeScreen" class="screen-overlay" aria-label="Snake" hidden>
+      <div class="snake-game extra-game"><header class="extra-game-header"><div><p class="eyebrow">ARCADE CLASSIC</p><h2>Snake</h2></div><div class="extra-game-nav"><button class="games-small-button" data-games-back>← More Games</button><button class="games-small-button" data-games-home>⌂ Home</button></div></header>
+        <div class="snake-play"><div class="snake-stats"><strong>Score <span id="snakeScore">0</span></strong><strong>Best <span id="snakeBest">0</span></strong><button id="snakePause" class="games-secondary">Pause</button></div><div class="snake-board-wrap"><canvas id="snakeBoard"></canvas><div id="snakeStart" class="snake-start">Tap or press an arrow to start</div></div></div>
+        <div id="snakeWinner" class="game-winner" hidden><div>🐍</div><h2>Game Over</h2><p id="snakeWinnerScore"></p><p class="snake-reward-line"></p><button id="snakeAgain" class="games-primary">Play again</button><button class="games-secondary" data-games-back>Menu</button></div>
+      </div>
+    </section>
+
+    <section id="checkersScreen" class="screen-overlay" aria-label="Checkers" hidden>
+      <div class="ck-game extra-game"><header class="extra-game-header"><div><p class="eyebrow">JUMP AND CAPTURE</p><h2>Checkers</h2></div><div class="extra-game-nav"><button class="games-small-button" data-games-back>← More Games</button><button class="games-small-button" data-games-home>⌂ Home</button></div></header>
+        <div id="checkersSetup" class="game-setup"><label>Mode<select id="checkersMode" class="field-control"><option value="computer">vs Computer</option><option value="2p">2 Players</option></select></label><label>Computer level<select id="checkersLevel" class="field-control"><option value="easy">Easy</option><option value="smart">Smart</option></select></label><button id="checkersStart" class="games-primary">Start game →</button></div>
+        <div id="checkersPlay" class="ck-play" hidden><div id="checkersStatus" class="game-status"></div><div id="checkersBoard" class="ck-board"></div><div class="ck-footer"><button id="checkersRematch" class="games-primary">Rematch</button><button class="games-secondary" data-games-home>Menu</button></div></div>
+        <div id="checkersWinner" class="game-winner" hidden><div>👑</div><h2 id="checkersWinnerTitle"></h2><button id="checkersWinnerRematch" class="games-primary">Rematch</button><button class="games-secondary" data-games-back>Menu</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="ludo-logic.js"></script>
+  <script src="progress.js"></script>
+  <script src="settings.js"></script>
+  <script src="i18n.js"></script>
+  <script src="ui-kit.js"></script>
+  <script src="effects.js"></script>
+  <script src="splash.js"></script>
+  <script src="script.js"></script>
+  <script src="games-hub.js"></script>
+  <script src="snakes-ladders.js"></script>
+  <script src="tic-tac-toe.js"></script>
+  <script src="memory-match.js"></script>
+  <script src="carrom.js"></script>
+  <script src="connect-four.js"></script>
+  <script src="checkers.js"></script>
+  <script src="game-2048.js"></script>
+  <script src="snake.js"></script>
+</body>
+</html>
